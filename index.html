@@ -642,10 +642,17 @@
         </div>
 
         <div class="c-form__row">
-          <label class="c-form__label" for="f-date">撮影・相談の希望日<span class="c-form__required">必須</span></label>
-          <input class="c-form__input" type="date" id="f-date" name="date" required aria-describedby="err-date f-date-hint">
-          <p class="c-form__hint" id="f-date-hint">※ 撮影日はお申込みから30日以内の日程でお選びいただけます。</p>
-          <p class="c-form__error" id="err-date">希望日を選択してください。</p>
+          <label class="c-form__label" for="f-shoot-date">撮影希望日<span class="c-form__required">必須</span></label>
+          <input class="c-form__input" type="date" id="f-shoot-date" name="shootDate" required aria-describedby="err-shootDate f-shoot-date-hint">
+          <p class="c-form__hint" id="f-shoot-date-hint">※ 撮影日はお申込みから30日以内の日程でお選びいただけます。仮の日程でも構いません。</p>
+          <p class="c-form__error" id="err-shootDate">撮影希望日を選択してください。</p>
+        </div>
+
+        <div class="c-form__row">
+          <label class="c-form__label" for="f-consult-date">相談希望日<span class="c-form__required">必須</span></label>
+          <input class="c-form__input" type="date" id="f-consult-date" name="consultDate" required aria-describedby="err-consultDate f-consult-date-hint">
+          <p class="c-form__hint" id="f-consult-date-hint">※ 撮影前にオンライン・LINE等でお打ち合わせを行います。</p>
+          <p class="c-form__error" id="err-consultDate">相談希望日を選択してください。</p>
         </div>
 
         <div class="c-form__row">

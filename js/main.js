@@ -116,15 +116,17 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   let isSubmitting = false;
 
   // 予約条件：撮影日はお申込みから30日以内 → 日付選択を本日〜30日後に制限
-  const dateInput = document.getElementById('f-date');
-  if (dateInput) {
-    const toDateString = (d) => d.toISOString().split('T')[0];
-    const today = new Date();
-    const limit = new Date();
-    limit.setDate(limit.getDate() + 30);
-    dateInput.min = toDateString(today);
-    dateInput.max = toDateString(limit);
-  }
+  // （相談は撮影に先立って行うため、相談希望日も同じ範囲に制限する）
+  const toDateString = (d) => d.toISOString().split('T')[0];
+  const today = new Date();
+  const limit = new Date();
+  limit.setDate(limit.getDate() + 30);
+  ['f-shoot-date', 'f-consult-date'].forEach((id) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.min = toDateString(today);
+    input.max = toDateString(limit);
+  });
 
   // 入力開始時に一度だけ form_start を計測
   form.addEventListener(
@@ -148,7 +150,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
     tel: (v) => /^0\d{9,10}$/.test(v.replace(/-/g, '').trim()),
     plan: (v) => v.trim().length > 0,
-    date: (v) => v.trim().length > 0,
+    shootDate: (v) => v.trim().length > 0,
+    consultDate: (v) => v.trim().length > 0,
     contact: () => !!form.querySelector('input[name="contact"]:checked'),
     agree: () => form.querySelector('#f-agree').checked,
   };
@@ -205,7 +208,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
       email: sanitize(formData.get('email')),
       tel: sanitize(formData.get('tel')),
       plan: sanitize(formData.get('plan')),
-      date: sanitize(formData.get('date')),
+      // GAS側は date 1項目を受け取る仕様のため、2つの希望日を結合して送信する
+      date: sanitize(`撮影希望：${formData.get('shootDate')}／相談希望：${formData.get('consultDate')}`),
       contact: sanitize(formData.get('contact')),
       message: sanitize(formData.get('message') || ''),
     };
