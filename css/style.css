@@ -1053,7 +1053,7 @@ select:focus-visible {
 /* ---------- Scroll Top ---------- */
 .c-scroll-top {
   position: fixed;
-  right: 16px;
+  left: 16px; /* 右下はAIチャットの起動ボタンが使うため左側に配置 */
   bottom: 76px;
   width: 44px;
   height: 44px;
